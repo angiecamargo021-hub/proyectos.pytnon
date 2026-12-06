@@ -1,0 +1,31 @@
+# Problema 3: Determinación de artículos a reabastecer en inventario
+# Formato de cada fila: [Código, Nombre, Stock actual, Stock mínimo requerido]
+
+inventario = [
+    ["ART-001", "Teclado mecánico", 4, 10],
+    ["ART-002", "Mouse inalámbrico", 15, 10],
+    ["ART-003", "Monitor 24 pulgadas", 8, 8],
+    ["ART-004", "Cable HDMI 2.0", 2, 12],
+    ["ART-005", "Disco SSD 1TB", 5, 7],
+    ["ART-006", "Base refrigerante", 20, 6],
+]
+
+
+def calcular_cantidad_a_pedir(stock_actual: int, stock_minimo: int) -> int:
+    """Calcula la cantidad exacta a pedir según el stock actual y el mínimo requerido."""
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+
+def mostrar_reporte_reabastecimiento(matriz_inventario: list) -> None:
+    """Muestra el nombre de cada artículo y la cantidad exacta que debe solicitarse."""
+    print("=== REPORTE DE REABASTECIMIENTO DE INVENTARIO ===\n")
+    for item in matriz_inventario:
+        _codigo, nombre, stock_actual, stock_minimo = item
+        cantidad_a_pedir = calcular_cantidad_a_pedir(stock_actual, stock_minimo)
+        print(f"Artículo: {nombre} | Cantidad a solicitar: {cantidad_a_pedir}")
+
+
+if __name__ == "__main__":
+    mostrar_reporte_reabastecimiento(inventario)
